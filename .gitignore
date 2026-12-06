@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Trained binary models stay local by default. You may commit CSV/PNG summaries.
+*.joblib

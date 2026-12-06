@@ -1,0 +1,78 @@
+{
+  "status": "exploratory synthetic ML experiment, not a real Wi-Fi validation",
+  "model": "HistGradientBoostingRegressor / quantile=0.95",
+  "n_packets_per_trace": 20000,
+  "windows_per_trace": 1000,
+  "scenarios": [
+    "stable",
+    "spikes",
+    "shift",
+    "wireless"
+  ],
+  "split_seeds": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation": [
+      91,
+      92,
+      93
+    ],
+    "test": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206
+    ]
+  },
+  "features": [
+    "last_q",
+    "mean20",
+    "std20",
+    "max20",
+    "p95_20",
+    "mean100",
+    "std100",
+    "p90_200",
+    "p95_200",
+    "p975_200",
+    "max200",
+    "positive_fraction20",
+    "old_mean100",
+    "received_count",
+    "age_last_received_ms"
+  ],
+  "metrics": {
+    "validation_ml": {
+      "pinball_loss_95": 0.13817201466152904,
+      "mae_ms": 0.854032986812962,
+      "fraction_actual_above_prediction": 0.0465
+    },
+    "validation_recent_p95": {
+      "pinball_loss_95": 0.28454472200321357,
+      "mae_ms": 1.4271938439193812,
+      "fraction_actual_above_prediction": 0.28025
+    },
+    "heldout_ml": {
+      "pinball_loss_95": 0.13580091403877662,
+      "mae_ms": 0.8893428335971942,
+      "fraction_actual_above_prediction": 0.051958333333333336
+    },
+    "heldout_recent_p95": {
+      "pinball_loss_95": 0.2787706023619673,
+      "mae_ms": 1.3829618418238148,
+      "fraction_actual_above_prediction": 0.2905
+    }
+  },
+  "scikit_learn_version": "1.9.1",
+  "elapsed_seconds": 31.04854154586792
+}
